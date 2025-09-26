@@ -1,0 +1,73 @@
+# ----------------
+# Environment and secrets
+# ----------------
+.env
+*.env
+*/.env
+k8s/secret.yml
+
+# ----------------
+# Python / FastAPI backend
+# ----------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.log
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build / dist
+dist/
+build/
+*.egg-info/
+
+# Testing / tooling
+.coverage
+htmlcov/
+pytest_cache/
+.mypy_cache/
+.pytest_cache/
+
+# ----------------
+# React / Vite frontend (Client)
+# ----------------
+Client/node_modules/
+Client/build/
+Client/dist/
+Client/.vite/
+Client/.vite-temp/
+Client/.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ----------------
+# Chroma DB storage
+# ----------------
+chroma/
+
+
+# ----------------
+# Docker
+# ----------------
+*.pid
+*.sock
+*.log
+docker-compose.override.yml
+
+# ----------------
+# OS / Editor junk
+# ----------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

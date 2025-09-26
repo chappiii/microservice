@@ -1,0 +1,24 @@
+# Dependency directories
+node_modules
+
+# Build output
+/dist
+
+# Logs and diagnostics
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Git & editor
+.git
+.gitignore
+.vscode
+
+# Environment files
+.env
+.env.*
+
+# Misc
+.DS_Store
+**/*.swp

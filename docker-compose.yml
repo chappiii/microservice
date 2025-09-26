@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  chroma:
+    image: ghcr.io/chroma-core/chroma:latest  
+    ports:
+      - "8001:8000"   
+    volumes:
+      - ./chroma:/chroma
+    command: ["run", "--host", "0.0.0.0", "--port", "8000", "--path", "/chroma"]
+
+
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    image: chappiii/backend:latest
+    ports:
+      - "8002:8000"
+    env_file:
+      - ./.env
+    environment:
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000
+    depends_on:
+      - chroma
+
+  frontend:
+    build:
+      context: ./Client
+      dockerfile: Dockerfile
+    image: chappiii/frontend:latest
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend

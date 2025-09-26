@@ -1,0 +1,71 @@
+# --- Persistent Volume (manual, for Docker Desktop hostpath) ---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: chroma-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: hostpath
+  hostPath:
+    path: "/tmp/chroma-data"   # path inside Docker Desktop VM (data will be stored here)
+
+---
+# --- Persistent Volume Claim ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: chroma-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: hostpath
+
+---
+# --- Chroma Deployment ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chroma
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chroma
+  template:
+    metadata:
+      labels:
+        app: chroma
+    spec:
+      containers:
+        - name: chroma
+          image: ghcr.io/chroma-core/chroma:latest
+          args: ["run", "--host", "0.0.0.0", "--port", "8000", "--path", "/data"]
+          ports:
+            - containerPort: 8000
+          volumeMounts:
+            - name: chroma-data
+              mountPath: /data
+      volumes:
+        - name: chroma-data
+          persistentVolumeClaim:
+            claimName: chroma-pvc
+
+---
+# --- Chroma Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chroma
+spec:
+  selector:
+    app: chroma
+  ports:
+    - port: 8000
+      targetPort: 8000
+  type: ClusterIP

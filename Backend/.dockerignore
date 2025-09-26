@@ -1,0 +1,28 @@
+# Prevent environment files from being sent to the Docker build context
+.env
+.env.*
+
+# Python cache and virtual envs
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.envrc
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+
+# IDE/editor and OS cruft
+.vscode/
+.idea/
+.DS_Store
+
+# Git
+.git/
+.gitignore
+
+# Large local data (uncomment to exclude local Chroma DB from images)
+# chroma/
