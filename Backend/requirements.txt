@@ -8,3 +8,5 @@ langchain-community
 langchain-openai
 chromadb
 tiktoken
+unstructured
+markdown

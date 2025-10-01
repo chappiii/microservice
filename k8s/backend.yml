@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: backend
 spec:
-  replicas: 1
+  replicas: 2  
   selector:
     matchLabels:
       app: backend
@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: chappiii/backend:latest
+          image: chappiii/backendnew:latest
           ports:
             - containerPort: 8000
           env:
@@ -45,4 +45,4 @@ spec:
   ports:
     - port: 8000
       targetPort: 8000
-  type: ClusterIP   
+  type: LoadBalancer

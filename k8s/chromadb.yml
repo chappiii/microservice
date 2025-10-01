@@ -1,0 +1,54 @@
+# --- Chroma Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chroma
+  labels:
+    app: chroma
+spec:
+  selector:
+    app: chroma
+  ports:
+    - port: 8000
+      targetPort: chroma-port
+      name: chroma-port
+  type: ClusterIP   
+
+---
+# --- Chroma StatefulSet ---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: chroma
+  labels:
+    app: chroma
+spec:
+  serviceName: chroma
+  replicas: 1   
+  selector:
+    matchLabels:
+      app: chroma
+  template:
+    metadata:
+      labels:
+        app: chroma
+    spec:
+      containers:
+      - name: chroma
+        image: ghcr.io/chroma-core/chroma:latest
+        args: ["run", "--host", "0.0.0.0", "--port", "8000", "--path", "/data"]
+        ports:
+        - containerPort: 8000
+          name: chroma-port
+        volumeMounts:
+        - name: chroma-data
+          mountPath: /data
+  volumeClaimTemplates:
+  - metadata:
+      name: chroma-data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 1Gi      
+        

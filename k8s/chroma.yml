@@ -1,4 +1,4 @@
-# --- Persistent Volume (manual, for Docker Desktop hostpath) ---
+# --- Persistent Volume (for VM/minikube) ---
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -8,9 +8,9 @@ spec:
     storage: 1Gi
   accessModes:
     - ReadWriteOnce
-  storageClassName: hostpath
+  storageClassName: standard
   hostPath:
-    path: "/tmp/chroma-data"   # path inside Docker Desktop VM (data will be stored here)
+    path: "/tmp/chroma-data"
 
 ---
 # --- Persistent Volume Claim ---
@@ -24,7 +24,7 @@ spec:
   resources:
     requests:
       storage: 1Gi
-  storageClassName: hostpath
+  storageClassName: standard
 
 ---
 # --- Chroma Deployment ---

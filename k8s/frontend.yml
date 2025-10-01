@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: frontend
 spec:
-  replicas: 1
+  replicas: 2  
   selector:
     matchLabels:
       app: frontend
@@ -14,12 +14,14 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: chappiii/frontend:latest
+          image: chappiii/frontendnew:latest
           ports:
             - containerPort: 80
           env:
-            - name: VITE_BACKEND_URL
-              value: "http://backend:8000"   # internal service name for backend
+          - name: VITE_BACKEND_HOST
+            value: "backend"
+          - name: VITE_BACKEND_PORT
+            value: "8000"  
 ---
 apiVersion: v1
 kind: Service

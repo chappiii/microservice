@@ -23,6 +23,3 @@ venv/
 # Git
 .git/
 .gitignore
-
-# Large local data (uncomment to exclude local Chroma DB from images)
-# chroma/

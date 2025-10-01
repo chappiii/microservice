@@ -15,7 +15,7 @@ router = APIRouter()
 # ---- Config ----
 # CHROMA_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "chroma"))
 CHROMA_HOST = os.getenv("CHROMA_HOST", "localhost")
-CHROMA_PORT = os.getenv("CHROMA_PORT", "8001")
+CHROMA_PORT = os.getenv("CHROMA_PORT", "8000")
 CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "books_collection")
 
 PROMPT_TEMPLATE = """

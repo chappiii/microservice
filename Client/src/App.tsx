@@ -11,7 +11,17 @@ function App() {
   const [chunks, setChunks] = useState<string[]>([])
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
-  // const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
+  const getBackendUrl = () => {
+    const backendHost = import.meta.env.VITE_BACKEND_HOST;
+    const backendPort = import.meta.env.VITE_BACKEND_PORT;
+    
+    if (backendHost && backendPort) {
+      return `http://${backendHost}:${backendPort}`;  // K8s LoadBalancer
+    } else {
+      return 'http://localhost:8000';  // Backend service port
+    }
+  }
 
   const handleSend = async () => {
     if (!question.trim()) return
@@ -22,8 +32,7 @@ function App() {
     setMessages((prev) => [...prev, { role: "user", content: question }])
 
     try {
-      const res = await fetch("http://localhost:8002/chat", {
-      // const res = await fetch(`${BACKEND_URL}/chat`, {
+      const res = await fetch(`${getBackendUrl()}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question }),
